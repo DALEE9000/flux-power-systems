@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Flux • Power Systems</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232459ec' d='M15 1H30L18 13H28L4 32L13 18H2Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+ <button class="iconbtn mobile" data-action="menu" aria-label="Course outline" data-icon="menu"></button>
+ <a class="brand" href="#1" aria-label="Flux home"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M16 2H34L19.5 17H4Z" fill="#3672ff"/><path d="M16.5 20H32L5 37Z" fill="#204eda"/><path d="M4 17H19.5L32 20H16.5Z" fill="#143aa5"/></svg>Flux</a>
+ <span class="course-name">Power Systems</span>
+ <div class="grow"></div>
+ <button class="search" data-action="search" title="Search lessons" aria-label="Search lessons"><i data-icon="search"></i><span>Search lessons</span><kbd>/</kbd></button>
+ <button class="headerbtn" data-action="grid" title="Grid explorer" aria-label="Grid explorer"><i data-icon="network"></i><span>Grid explorer</span></button>
+ <button class="headerbtn" data-action="saved" title="Bookmarks" aria-label="Bookmarks"><i data-icon="bookmark"></i><span>Bookmarks</span></button>
+ <button class="headerbtn" data-action="library" title="Resources" aria-label="Resources"><i data-icon="book-open"></i><span>Resources</span></button>
+</header>
+<div id="scrim" data-action="menu"></div>
+<aside>
+ <div id="progress"></div>
+ <div class="outline-title">Course outline<button data-action="fold" class="iconbtn" aria-label="Collapse all chapters" title="Collapse all chapters" data-icon="list-collapse"></button><button data-action="menu" class="iconbtn mobile" aria-label="Close outline" data-icon="x"></button></div>
+ <nav id="outline" aria-label="Course outline"></nav>
+</aside>
+<main id="main"></main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to run the experiments.</noscript>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/icons.js"></script>
+<script src="course.js"></script>
+<script src="models.js"></script>
+<script src="systems.js"></script>
+<script src="grid.js"></script>
+<script src="bench.js"></script>
+<script src="explorer.js"></script>
+<script src="motion.js"></script>
+<script src="study.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
