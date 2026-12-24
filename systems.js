@@ -3,7 +3,7 @@ reading[4].push(10)
 reading[6].push(11)
 lesson('Electromagnetic induction','Change the magnetic flux through a loop and measure the voltage it creates.',
  'Can a magnetic field act like a battery?',
- 'A stationary coil around an unchanging field produces no sustained voltage. Change the field, rotate the loop, or change its area and an electric field can drive charges around the wire.|A turn intercepts a signed magnetic flux. Wind many turns so their induced voltages add. Reverse the change and the polarity flips. If the loop is closed, the induced current opposes the flux change.',
+ 'What changed? The magnetic flux through the coil. Repeat the experiment twice as fast. The total change in flux is just the same, but it happens in half the time, so the average induced voltage doubles.|Each turn makes its own contribution. Wind a hundred turns round the same changing flux and connect them in series, as a coil does automatically. You get a hundred times the voltage. The minus sign tells you which way round to expect it.',
  tex`\Phi=\int_A\mathbf B\cdot d\mathbf A,\qquad \mathcal E=-N\frac{d\Phi}{dt}`,
  'Choose a positive normal for the loop. Its right-hand circulation sets the positive voltage direction. Faraday’s law equates the circulation of electric field to minus the rate of flux change for our stationary loop.|Each of N turns sees the same ramp from zero to ΔΦ. Divide that change by the ramp duration. The minus sign is Lenz’s law. Without it, the induced field could reinforce its own cause and supply energy for free.',
  'A guitar pickup uses changing flux caused by a vibrating steel string. The signal can be strong even for a small movement if the flux changes fast enough.',
@@ -13,7 +13,7 @@ lesson('Electromagnetic induction','Change the magnetic flux through a loop and 
  'A large, constant flux still has zero derivative.')
 lesson('AC generators','Turn a shaft and connect mechanical speed to electrical frequency.',
  'Where does the electrical energy come from?',
- 'A turbine turns a magnetic rotor inside stationary coils. As the field sweeps past a winding, its linked flux rises and falls. Differentiating the flux gives alternating voltage, largest when the flux crosses zero.|Connect a load and the induced current makes a counter-torque. Holding the same speed now requires a larger shaft torque. A prime mover supplies the exported energy.',
+ 'As the shaft turns, a north pole and a south pole pass the stationary winding in succession. The flux rises and falls. Here’s a good test of your intuition. At the instant the flux reaches its maximum, what is the induced voltage? Zero, since the slope is zero.|Now connect a load. The current it draws produces a torque opposing the rotation. To maintain the speed you have to push harder on the shaft. There’s the source of the electrical energy, and you could feel it if you were turning the crank.',
  tex`f=\frac{p\,n}{60},\quad \Phi=\Phi_m\cos(2\pi ft),\quad E_\mathrm{rms}=\frac{2\pi f N\Phi_m}{\sqrt2}`,
  'With p pole pairs, each revolution produces p electrical cycles. Convert n revolutions per minute into revolutions per second.|Differentiate the sinusoidal per-turn flux and multiply by N = 100 turns. The lab fixes peak flux at 5 mWb. Mechanical input power is torque times mechanical angular speed, with losses subtracted for electrical output.',
  'A four-pole generator at 1,800 rpm gives 60 Hz. A slower hydro turbine can use more poles to reach that frequency.',
@@ -23,7 +23,7 @@ lesson('AC generators','Turn a shaft and connect mechanical speed to electrical 
  'The flux has a horizontal tangent at a maximum, so its instantaneous derivative vanishes.')
 lesson('Transformers','Link two windings with a shared magnetic core and trade voltage for current.',
  'How can a load draw current through an insulated gap?',
- 'An alternating primary voltage establishes a changing flux in a high-permeability core. Insulated secondary turns link that same flux. Each turn sees the same induced voltage, so more turns give more volts.|When the secondary drives a load, its current opposes the original flux. The primary draws extra current to compensate. Energy crosses by electromagnetic coupling.',
+ 'None of them. The primary winding sets up a changing magnetic flux in the core. Each turn of the secondary links that flux and acquires an induced voltage. If you want twice the voltage, wind twice as many turns.|But suppose you screw in a second lamp. How does the supply find out? The extra secondary current produces a field of its own. The primary draws more current to keep the flux consistent with the applied voltage. Try reducing the load resistance and watch the primary ammeter.',
  tex`\frac{V_s}{V_p}=\frac{N_s}{N_p}=a,\qquad \frac{I_p}{I_s}=a,\qquad Z_\mathrm{in}=\frac{Z_L}{a^2}`,
  'Take the ratio of two Faraday equations with common dΦ/dt. In a lossless transformer, input and output apparent power magnitudes match. That fixes the inverse current scaling.|Divide input voltage by input current to reflect a secondary load to the primary. Here Vₚ = 120 V RMS and Nₚ = 200. Check VₚIₚ against Vₛ²/R.',
  'A transformer reducing 120 V to 12 V can supply 2 A to a 6 Ω load while drawing only 0.2 A ideally. A step-up transformer does the reverse for transmission.',
@@ -33,7 +33,7 @@ lesson('Transformers','Link two windings with a shared magnetic core and trade v
  'Secondary voltage doubles. With R fixed, V²/R quadruples and the source supplies the extra power.')
 lesson('Motors and slip','Run induction in reverse and compare a motor rotor with the rotating stator field.',
  'Why does the rotor fall behind?',
- 'Three winding currents offset in space and time create a rotating magnetic field. Conducting bars in the rotor see that field sweep past them. Induced bar currents interact with the field to produce torque.|Exactly at synchronous speed there is no relative sweep, so the ideal induction rotor loses its induced current. Under load it runs a little slower. Above synchronous speed, torque reverses and the machine can generate.',
+ 'Sit on the rotor, in imagination. The field now looks stationary. There’s no change of flux through a rotor loop, no induced current in its bars and consequently no induction torque. The load begins to slow you down.|Now the field sweeps past you again. It induces currents in the conducting bars, and the magnetic forces on those currents produce torque. The small difference in speeds is just what keeps the motor working.',
  tex`n_s=\frac{60f}{p},\qquad s=\frac{n_s-n_r}{n_s},\qquad f_r=|s|f`,
  'For two pole pairs the rotating field makes one mechanical turn in two electrical cycles. Subtract rotor speed from synchronous speed to get relative rpm.|Divide by synchronous speed for signed slip s. The rate of field cycles seen by rotor bars is the magnitude of that fraction times supply frequency.',
  'A four-pole fan motor turning at 1,740 rpm on 60 Hz has about 3.33% slip. Its rotor sees just 2 Hz.',
@@ -43,7 +43,7 @@ lesson('Motors and slip','Run induction in reverse and compare a motor rotor wit
  'The rotating field is stationary relative to the rotor. The externally applied load would slow it down again.')
 lesson('Rectifiers and inverters','Switch a DC bus between two polarities to synthesize an adjustable AC voltage.',
  'How does a solar panel feed an AC grid?',
- 'A diode bridge routes either input polarity to the same output polarity, producing pulsating DC. A capacitor can smooth it. An inverter uses controlled switches to go the other way.|A full bridge connects a load to +V or −V. Pulse-width modulation changes the share of time in each state. An inductor helps smooth current while a controller sets amplitude and timing.',
+ 'Set the duty cycle to 60%. We spend three fifths of each interval at +400 V and two fifths at −400 V. The average is +80 V. Vary that fraction slowly from one interval to the next and you can make the average trace out a sine wave.|That’s pulse-width modulation. An inverter uses controlled switches to do it, and a filter smooths the rapid variations. For the reverse job, a bridge of diodes can steer either half of an AC cycle into the same direction through a load. That’s rectification.',
  tex`\bar v=D V_{dc}-(1-D)V_{dc}=(2D-1)V_{dc}`,
  'Average over one switching interval. The positive state lasts fraction D and the negative state lasts the rest. The resulting mean lies between the two bus polarities.|To synthesize a sine, vary D as [1 + m sin(ωt)]/2. In the linear range the fundamental RMS is mVdc/√2. The plot shows a single fixed duty repeated.',
  'A battery inverter can supply a motor at variable frequency. A grid-connected inverter also needs synchronization, current control and protection.',
@@ -53,17 +53,17 @@ lesson('Rectifiers and inverters','Switch a DC bus between two polarities to syn
  'Equal positive and negative areas cancel. The unfiltered RMS can still be large.')
 lesson('Transmission losses','Send the same real power at a higher voltage and measure the saving in copper loss.',
  'Why build towers and substations?',
- 'A thick conductor reduces resistance, but adds weight and cost. A transformer offers another lever. Raise the voltage and fewer amperes deliver the same real power. The conductor then wastes less energy as heat.|Higher voltage also requires more insulation and clearance. A substation changes voltage levels and houses switching, monitoring and protection equipment.',
+ 'You could buy more copper. Or you could use the transformer we just built. Double the line voltage and you can deliver the same power at half the current. Now comes the payoff. The heating in the line falls to one quarter.|Why stop there? Think about the space you’d have to leave between the conductors, and the insulation you’d need at each end. The transformer buys you a choice. It doesn’t make high voltage free.',
  tex`I=\frac{P}{\sqrt3 V_{LL}},\qquad P_\mathrm{loss}=3I^2R=\frac{P^2R}{V_{LL}^2}`,
  'At the receiving end use balanced three-phase power with unity power factor. Compute current from delivered MW and line-to-line kV.|Each phase has 3 Ω resistance. Add three I²R losses. The sending plant supplies both the receiving load and this heat. The lab plots loss at fixed delivered power.',
- 'At 30 MW, moving from 30 to 150 kV reduces the modeled heat loss from 3 MW to 0.12 MW. The voltage rose fivefold and the loss fell by 25.',
+ 'At 30 MW, moving from 30 to 150 kV reduces the modeled heat loss from 3 MW to 0.12 MW. The voltage rose fivefold and the loss fell by a factor of 25.',
  'Balanced receiving voltage, fixed line resistance and unity power factor. We omit shunt current, transformer losses, reactive constraints and thermal limits.',
  'Deliver 60 MW while keeping loss at or below 0.30 MW.',
  'Double line voltage at fixed delivered power. Resistive losses become…|Half|One quarter|Twice as large',
  'Current halves and its square falls by four.')
 lesson('The per-unit system','Normalize impedance so equipment on different voltage levels can share one model.',
  'How can we remove the turns ratio from a calculation?',
- 'Choose a common three-phase power base. Choose a voltage base at one bus and propagate it through ideal transformer ratios. Express every actual value as a fraction of its local base.|A step-up of ten scales voltage and voltage base by ten. Both sides now have the same per-unit voltage. Even impedances agree when referred consistently.',
+ 'A 1 kV fall on a 10 kV bus is ten percent. On a 100 kV bus it’s one percent. Write each voltage as a fraction of its own nominal value and you can compare the readings at a glance.|There’s a second dividend. Choose the voltage bases in the ratio of the transformer turns and use one power base throughout. Both the actual voltage and its unit of comparison change by the same factor. On paper, the ideal transformer disappears.',
  tex`I_b=\frac{S_b}{\sqrt3 V_b},\quad Z_b=\frac{V_b/\sqrt3}{I_b}=\frac{V_b^2}{S_b},\quad z=\frac Z{Z_b}`,
  'Use line-to-line voltage and total three-phase VA. A phase sees Vb/√3, giving the impedance base shown. With kV and MVA this ratio comes out in ohms.|The lab uses a 100 MVA base. If voltage base changes by a factor a, the impedance base changes by a², exactly the factor by which physical impedance transforms.',
  'A transformer specified as 0.10 pu on its own rating would carry about ten times rated current into a bolted three-phase short with a stiff source and nominal prefault voltage.',
@@ -73,7 +73,7 @@ lesson('The per-unit system','Normalize impedance so equipment on different volt
  'The impedance base halves. Dividing the same ohms by half the base doubles the per-unit value.')
 lesson('Buses and unknowns','Solve for an unmeasured voltage at the end of a lossless line.',
  'What belongs on a one-line diagram?',
- 'A bus groups connected terminals at a common voltage. One line represents three balanced phases. Give each bus four quantities, real power P, reactive power Q, voltage magnitude and angle. Network physics supplies two equations per bus.|At a PQ bus specify P and Q, then solve for magnitude and angle. At a PV generator bus specify P and magnitude, then solve for Q and angle while Q limits permit. The slack bus fixes magnitude and angle and absorbs the power mismatch.',
+ 'Give each bus four entries. How much real and reactive power does it exchange? What are the magnitude and angle of its voltage? The network supplies two real equations per bus. We have to say which entries we already know.|At a load bus we usually specify real power P and reactive power Q. Hence the name PQ bus. At a generator we may specify P and the voltage magnitude V, leaving Q to adjust within limits. That’s a PV bus. One bus sets the angle reference and voltage magnitude. Its power adjusts to make the totals come out right. We call it the slack bus.',
  tex`u^2+(2QX-1)u+X^2(P^2+Q^2)=0,\qquad u=∣V∣^2`,
  'Let the slack voltage be 1∠0 and the line reactance X = 0.25 pu. With load consumption positive, P = −∣V∣ sin θ/X and Q = (∣V∣ cos θ − ∣V∣²)/X.|Square ∣V∣ sin θ = −PX and ∣V∣ cos θ = u + QX, then add. Choose the higher-voltage root. A negative discriminant means this model has no steady solution at that requested load.',
  'A distribution operator may have demand estimates and a known substation voltage, but no voltage sensor at every service. A power flow computes those missing states from the network model.',
@@ -83,7 +83,7 @@ lesson('Buses and unknowns','Solve for an unmeasured voltage at the end of a los
  'The load specifies real and reactive powers. The bus voltage is the complex unknown.')
 lesson('Power flow in a mesh','Watch a transaction split across a direct line and a route through a third bus.',
  'Can you choose the path of a megawatt?',
- 'Source A injects power and C consumes it. Bus B has no net injection. Electricity takes both routes according to the line reactances and angles. It cannot be assigned exclusively to a preferred path by a commercial contract.|In the DC approximation of an AC network, voltage magnitudes stay near one, resistances are small and angle differences are small. Only real power and angles remain.',
+ 'Draw the triangle. There’s a direct line from A to C and another route through B. Both routes have the same end-to-end voltage angle difference. For nearly equal voltage magnitudes, small angle differences and negligible line resistance, each route carries power in proportion to that difference divided by its total reactance.|So power can enter B on one line and leave on the other, with zero net injection at B. Change the reactance of the direct line. You’ve altered no contract and moved no load, yet both meters change.',
  tex`P_{ij}\simeq\frac{\theta_i-\theta_j}{X_{ij}},\qquad P_{AC}=P\frac{X_{AB}+X_{BC}}{X_{AC}+X_{AB}+X_{BC}}`,
  'Start from Pᵢⱼ = ∣Vᵢ∣∣Vⱼ∣ sin(θᵢ − θⱼ)/Xᵢⱼ. Replace sine by its argument in radians. At B, incoming and outgoing power match.|Both routes span the same angle difference, so multiply route flow by route reactance and equate the products. Add route flows to get the injection. Each side leg has X = 0.10 pu on 100 MVA.',
  'With three equal reactances and a 90 MW transfer, the direct route carries 60 MW and the longer route 30 MW. A constraint on either can limit the whole transaction.',
@@ -93,7 +93,7 @@ lesson('Power flow in a mesh','Watch a transaction split across a direct line an
  'A larger reactance passes less power for the shared angle difference. The alternative path takes more.')
 lesson('Feeder voltage drop','Use a local reactive source to support the far end of a distribution circuit.',
  'Why does voltage sag along a feeder?',
- 'A radial feeder has one route from the substation. Its series resistance and reactance create a voltage difference as load current passes through. Reactive power can contribute strongly to that drop.|A capacitor or inverter supplying reactive power at the load reduces the reactive flow upstream. Too much support can raise the receiving voltage above the sending voltage.',
+ 'Part of the wire back to the substation. The extra current through its impedance changes the voltage at the point where your two circuits part company. In an AC circuit we have to keep track of the timing of that current as well as its size.|Try supplying some of the reactive power right at the motor. Less of it has to travel along the feeder, and the receiving voltage rises. Keep increasing the support. Is there any reason it has to stop at the sending voltage?',
  tex`\Delta ∣V∣\simeq\frac{RP+XQ}{∣V∣},\quad V_r\simeq1-(0.04P+0.08Q)`,
  'Use the receiving voltage as a real reference. From S = VI* obtain I = (P − jQ)/V. Multiply by R + jX.|The component along the voltage is (RP + XQ)/V. For a small drop ignore the perpendicular component in the magnitude and set the denominator near 1 pu. Net Q is 0.4 minus local support.',
  'At 0.8 pu real demand and 0.4 pu reactive demand, estimated voltage is 0.936 pu. Local injection of 0.4 pu brings it up to 0.968 pu.',
@@ -103,7 +103,7 @@ lesson('Feeder voltage drop','Use a local reactive source to support the far end
  'A time-aligned receiving voltage measurement tests the predicted state, including any model error.')
 lesson('Frequency and inertia','Remove generation and see how fast stored rotational energy covers the deficit.',
  'Why does a supply shortage slow the grid?',
- 'At synchronous speed, rotating generators carry kinetic energy. A sudden imbalance draws on this store before controls catch up. Rotor speed falls and so does electrical frequency.|Inertia slows the initial rate of change. Governors and responsive loads help arrest the fall. Slower secondary controls adjust setpoints to restore scheduled frequency and interchange.',
+ 'The rotating machinery does. A spinning generator has kinetic energy, and you can take a little of it out by slowing the shaft. The electrical frequency follows the shaft speed, so an ordinary frequency trace gives you a glimpse of the mechanical motion.|Double the inertia and repeat the outage. Compare the initial slopes. The heavier system buys the governors more time to act. To stop the decline altogether, somebody still has to increase the mechanical input or reduce the demand.',
  tex`E_k=HS_b(f/f_0)^2,\qquad \left.\frac{df}{dt}\right|_0=-\frac{f_0\Delta P}{2HS_b}`,
  'Define H in seconds as nominal kinetic energy divided by rated power base. Kinetic energy scales with speed squared and speed tracks frequency.|Differentiate at nominal frequency and equate the energy rate to minus the lost generation. Here f₀ = 50 Hz and Sᵦ = 1,000 MVA. The plot extends only the initial tangent.',
  'Losing 100 MW at H = 5 s gives an initial decline of 0.5 Hz/s. A battery responding quickly could reduce the deficit. Inertia alone cannot replace the missing power.',
@@ -113,7 +113,7 @@ lesson('Frequency and inertia','Remove generation and see how fast stored rotati
  'Inertia changes the slope. A sustained deficit requires replacement power or reduced demand plus restoration control.')
 lesson('Short-circuit current','Replace an entire upstream grid by the impedance seen from a fault.',
  'What limits current when a load is bypassed?',
- 'A fault can place a low-impedance path across a network. Even when the fault itself has negligible impedance, the generator, transformers and cables limit the current.|Use the Thévenin perspective again. The source is the prefault phase voltage and the series path is the positive-sequence equivalent seen by a balanced fault.',
+ 'The current has to get through the generator windings, the transformers and the lines. Those impedances are still there. Recall the box with two terminals. This time we put practically the whole grid in the box and stand at the fault.|For a balanced three-phase fault we can work with one phase. Put the prefault phase voltage behind the equivalent reactance of the network. Now it’s quite safe, mathematically, to let the fault resistance go to zero.',
  tex`|I_f|=\frac{V_{LL}/\sqrt3}{|jX_{th}+R_f|}`,
  'At 11 kV line-to-line the phase voltage is 11/√3 kV. In this simple model the source contributes pure reactance and the fault contributes resistance.|Add impedances as complex numbers before taking the magnitude. Dividing kV by Ω gives kA. A smaller source impedance corresponds to a stronger grid and a higher prospective fault current.',
  'An extra parallel supply can improve normal service yet raise fault duty. Engineers repeat fault studies when network topology changes.',
@@ -123,7 +123,7 @@ lesson('Short-circuit current','Replace an entire upstream grid by the impedance
  'The source reactance remains in the series path even when the fault resistance vanishes.')
 lesson('Protection coordination','Compare two relay timers and see which breaker receives a trip request first.',
  'How little of the grid can we disconnect?',
- 'A relay interprets measurements and issues a trip request. A breaker interrupts the circuit. On a radial line, the downstream relay should usually clear its own zone before upstream backup interrupts more customers.|An inverse-time characteristic responds faster to larger currents. Test how the margin between two timers changes, even with the same pickup current.',
+ 'The local breaker can isolate the troubled branch and leave the neighbors connected. Give it time to do that. If it succeeds, the fault current disappears and the upstream relay has no reason to finish timing.|If the local breaker fails, the upstream relay must still act. Both timers run faster at higher currents in this model. Set a comfortable margin at 3 kA, then try 6 kA. What became of your margin?',
  tex`t=\frac{k}{I/I_p-1}\quad(I>I_p),\qquad \Delta t=t_b-t_d`,
  'Form a dimensionless multiple of pickup. Use an illustrative inverse curve with common pickup 1 kA. At or below pickup this element does not operate.|The downstream time scale is 0.4 s. Subtract its operating time from the adjustable backup time. Larger current shrinks the separation for the same scales.',
  'At three times pickup, scales of 0.4 and 1.0 s produce requests at 0.2 and 0.5 s. Opening the downstream breaker first can remove the current before backup acts.',
@@ -133,7 +133,7 @@ lesson('Protection coordination','Compare two relay timers and see which breaker
  'The relay decides when to trip. The breaker performs the physical interruption.')
 lesson('Economic dispatch','Balance two generators and discover when the cheaper one should stop increasing output.',
  'Which plant supplies the next megawatt?',
- 'Total cost includes fuel already committed. The next megawatt depends on marginal cost, the slope of each cost curve. Move production from the higher slope to the lower one and total cost falls.|At an interior minimum the marginal costs agree. A capacity limit can stop that exchange early. This is constrained optimization with a power balance.',
+ 'Very well, turn B down by the same amount. Now the town can’t tell the difference, but the fuel bill may have changed. Compare what the extra megawatt cost at A with what you saved at B.|If the two cost curves have different slopes, a small exchange in the right direction saves money. At an interior minimum those slopes must agree. There’s one catch. What if the cheaper plant is already running flat out?',
  tex`C_A=10a+0.1a^2,\quad C_B=20b+0.05b^2,\quad a+b=D`,
  'Substitute b = D − a and differentiate total hourly cost in dollars. The slope is 10 + 0.2a − 20 − 0.1b. Set it to zero to obtain a = (100 + D)/3.|Plant A can supply at most 80 MW. Clip the stationary point to [0, min(D,80)]. Convexity guarantees this is the minimum. B can supply all remaining demand.',
  'For 110 MW, A supplies 70 MW and B supplies 40 MW. Both marginal costs are $24/MWh. At 170 MW the 80 MW limit on A binds.',
@@ -143,7 +143,7 @@ lesson('Economic dispatch','Balance two generators and discover when the cheaper
  'Otherwise a small balanced transfer between generators could lower the total cost.')
 lesson('The N−1 test','Lose one of two identical lines and check whether the remaining path can carry the transfer.',
  'Why leave transmission capacity unused?',
- 'Two equal parallel lines share a transfer. Lose one and the other immediately carries the full steady transfer in this model. Meeting limits before an outage says little about performance afterward.|An N−1 study removes one element at a time, solves the network again and checks the resulting limits. Redispatch or network changes may be necessary before the event.',
+ 'Take line 2 out of service. The town still wants 120 MW and there’s only one route left. The surviving line is now 40 MW over its limit. You can see why a dispatcher might insist on leaving apparently valuable capacity unused.|This is the simplest N−1 test. Remove one component, solve the new network and look for trouble. In a real study you repeat the experiment for each outage on your list.',
  tex`F_\mathrm{normal}=P/2,\quad F_\mathrm{outage}=P,\quad m=F_\mathrm{limit}-P`,
  'The parallel paths have equal reactance. Their angle differences agree, so normal flows match. After losing one path, conservation forces all transfer through its partner.|Compute headroom against the illustrative 80 MW limit. Negative headroom means an overload. Real studies examine many scenarios and permitted corrective actions.',
  'With 120 MW scheduled, each corridor starts at 60 MW. Taking one out pushes the other to 150% of its modeled rating.',
@@ -153,7 +153,7 @@ lesson('The N−1 test','Lose one of two identical lines and check whether the r
  'The surviving circuit takes twice its original transfer. There is no alternative route.')
 lesson('Observability','Decide whether your meters can distinguish two different load patterns.',
  'Is more data always more information?',
- 'A feeder meter reads 100 MW for two loads A and B together. The pairs (60,40) and (20,80) both fit. Even ten perfect copies of the same reading leave infinitely many solutions.|Add a meter on A and the ambiguity disappears. The measurement rows point in different directions. In the linear model the state is observable when the measurement matrix has full column rank.',
+ 'Try 60 MW for the hospital and 40 for the houses. Now transfer 10 MW from one to the other. What changed at the substation? Absolutely nothing. You’ve found a whole direction in which you can move the answer without disturbing the data.|Switch on the hospital meter. That one new measurement does what a million more readings of the total couldn’t. A learned model might have made an excellent guess from past behavior. Now we can actually distinguish the two loads.',
  tex`z=Hx,\quad x=(A,B)^\top,\qquad H=\begin{bmatrix}1&1\\1&0\end{bmatrix}`,
  'With only the first row, adding (δ, −δ) to the state changes no observation. This invisible direction is the null space.|The second row fixes A = 60. Substitution gives B = 40. The determinant is −1, so the two-row system has a unique solution. The lab compares a trial split with the available measurements.',
  'An unmetered feeder split can be estimated using past demand patterns. A learned prior can rank possibilities, but that extra assumption is distinct from a direct observation.',
@@ -163,7 +163,7 @@ lesson('Observability','Decide whether your meters can distinguish two different
  'Both rows then point in the same direction. Averaging can reduce noise but cannot add an independent equation.')
 lesson('State estimation','Reconcile two inconsistent voltage meters using their stated uncertainty.',
  'Which reading deserves more weight?',
- 'One sensor says 0.98 pu and a second says 1.03 pu at the same bus. Treat them as imperfect observations of one common voltage. With independent zero-mean errors, a low-noise instrument usually deserves more weight.|Weighted least squares chooses a state that minimizes the sum of squared discrepancies in units of each meter’s standard deviation. The bottom of the curve is our estimate.',
+ 'Try a voltage somewhere between the readings. For each meter ask how surprising its error would be, given its usual scatter. A discrepancy of 0.01 may be quite ordinary for one meter and downright embarrassing for the other.|Divide each discrepancy by that meter’s standard deviation, square it and add the results. Now move your trial voltage until this sum is as small as possible. The quiet meter pulls harder. Work out how much harder when you halve its standard deviation.',
  tex`\hat v=\underset v{\arg\min}\sum_i\frac{(z_i-v)^2}{\sigma_i^2}=\frac{\sum_i z_i/\sigma_i^2}{\sum_i1/\sigma_i^2}`,
  'Differentiate the weighted sum of squares and set it to zero. The terms in v collect into a single sum of inverse variances. The second derivative is positive.|For independent unbiased errors, the estimate has standard deviation 1/√Σ(1/σᵢ²). A network estimator replaces the scalar v inside each residual with a measurement function of all bus states.',
  'A calibration bias can make an apparently precise sensor misleading. A learned bad-data detector might flag unusual residual patterns for review. Redundant physical measurements still matter.',
@@ -173,7 +173,7 @@ lesson('State estimation','Reconcile two inconsistent voltage meters using their
  'Inverse variance means the standard deviation is squared before taking its reciprocal.')
 lesson('Forecasting demand','Fit a small model to past days, then test it against a simple benchmark on unseen days.',
  'Does temperature actually help?',
- 'A utility wants tomorrow’s peak demand. First try persistence, predicting today’s measured peak again tomorrow. Then fit a line relating daily high temperature to peak load on up to 14 synthetic past days.|Test on the next seven days, using a new one-day-ahead forecast each day. Move the weather forecast bias and compare mean absolute errors. The better model can change when its inputs deteriorate.',
+ 'We can use a weather forecast. But then we ought to test our model with the kind of forecast we’d actually have had, mistakes and all. Fit demand against temperature on the early days and set the later ones aside for the test.|Give the model a rather undignified opponent. Simply predict that tomorrow’s peak will be the same as today’s. That’s called persistence. Change the weather bias and see how much of it your more elaborate predictor can tolerate before persistence wins.',
  tex`\hat y=\bar y+\frac{\sum (T_i-\bar T)(y_i-\bar y)}{\sum (T_i-\bar T)^2}(T-\bar T),\quad \mathrm{MAE}=\frac1n\sum|y_i-\hat y_i|`,
  'Choose an intercept and slope to minimize squared training errors. The intercept equation centers both variables. The remaining slope is their centered cross-product divided by the temperature sum of squares.|Freeze the fitted line before the seven test days. Use forecast temperatures for prediction. Average absolute errors in MW on those later days. Persistence gets only the preceding day’s actual peak.',
  'A system operator can use load forecasts to schedule reserves. For a deployment study, compare multiple rolling test windows, peak underprediction and calibrated uncertainty intervals, including extreme weather.',
@@ -183,7 +183,7 @@ lesson('Forecasting demand','Fit a small model to past days, then test it agains
  'Future outcomes are unavailable when a forecast is issued. Evaluate models in the same temporal order they would face in service.')
 lesson('Anomaly detection','Tune an alarm on a simulated feeder and count both missed events and false alarms.',
  'How expensive is a false alarm?',
- 'Subtract the expected reading from each observed reading and take the magnitude. Large residuals can indicate a sensor problem, an unmodeled switching event or an actual equipment issue. An alarm is a request to investigate.|Three of the 16 synthetic intervals contain labeled events. Alert when the residual strictly exceeds the threshold. A low threshold can catch more events at the cost of more unnecessary investigations.',
+ 'Of the times it rang, how often was there really an event? That’s precision. Of the events that actually occurred, how many did it catch? That’s recall. The same successful detections appear in both answers, but we divide by different numbers.|In this experiment the detector rings when a reading differs from its prediction by more than a threshold you choose. There are three labeled events in sixteen intervals. Move the threshold past the height of one spike and see which of your two scores changes.',
  tex`\mathrm{precision}=\frac{TP}{TP+FP},\qquad \mathrm{recall}=\frac{TP}{TP+FN}`,
  'Count true positives TP, false positives FP and missed events FN. Precision asks how many alerts were justified. Recall asks how many actual events were found.|A missing denominator makes a ratio undefined. The chart marks event intervals in orange. The noise control changes only the other intervals, creating overlapping scores.',
  'A learned model could predict a transformer’s expected temperature from ambient conditions and loading. Maintenance teams would need event labels, lead-time checks and review of costly misses before acting.',
@@ -193,7 +193,7 @@ lesson('Anomaly detection','Tune an alarm on a simulated feeder and count both m
  'Most intervals are uneventful, so counting only correct classifications can hide every missed event.')
 lesson('An islanded microgrid','Keep an island supplied through a solar forecast miss while preserving battery reserve.',
  'Which decision survives the forecast error?',
- 'A microgrid is disconnected from the utility. Over the next hour a 120 kW load must be met by solar, a dispatchable generator and a battery. Solar was forecast at 50 kW. Test what happens when it falls to 20 kW.|The battery starts with 90 kWh and must retain 20 kWh. Its inverter allows 60 kW. Keep another 10 kW of sustained battery response available for the hour. Minimize generator output while satisfying every constraint.',
+ 'Turn solar down to 20 kW. Can the battery make up the difference? Its inverter can deliver 60 kW, and the battery has 70 kWh to spare above its minimum. For one hour, yes. But now ask it for another 10 kW in reserve.|That last request is the interesting one. Which limit have you hit, stored energy or inverter power? Adjust the generator until both the load and the reserve are covered. Then decide which jobs you’d give a forecasting model and which conditions you’d insist on checking yourself.',
  tex`P_g+P_s+P_b=120,\quad P_b+10\le\min\!\left(60,\frac{90-20}{1\,\mathrm h}\right)`,
  'Separate forecasts from measurements and decisions. Solar is uncertain. Generation and battery discharge are decisions. The signed balance is supply minus demand. End energy is 90 kWh minus one hour of battery output.|Reserve must fit both the inverter and the energy budget. Maximize feasible battery discharge, then solve the equality for minimum generation. Recalculate for each solar scenario and test another 10 kW fall.',
  'A forecast service can provide a distribution of solar output. A constrained optimizer proposes schedules. A network model checks voltage, current and contingency limits. Ask which sensors could verify delivery and what the operator would do if a forecast failed.',

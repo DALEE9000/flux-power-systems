@@ -13,14 +13,28 @@ body.tutoring .page{padding-inline:3vw}
 .tutor-context{font-size:13px;border-radius:12px;color:#415271;line-height:1.5;background:#eef4ff;margin:0 17px;padding:12px 14px}
 #tutor-data{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
 #connection{padding:14px 20px;font-size:13px;border-bottom:1px solid var(--line);justify-content:start;color:#475975;gap:8px}
-#connection span{flex:1;text-align:left}
+#connection span{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere}
+#connection span:before{content:'';display:inline-block;width:7px;height:7px;background:#099561;border-radius:50%;margin-right:7px}
 #connection:hover{background:#f7f9fe}
 #setup,#thread{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:16px 18px;overflow-wrap:anywhere}
 #tutor h3{font-size:17px;margin:8px 0}
 #tutor p,#tutor li{line-height:1.62;font-size:14px;color:#475775;margin:8px 0 13px}
 #tutor a{color:#1d55d8;font-weight:550}
 #tutor a:hover{text-decoration:underline}
-.provider{width:100%;padding:14px 0;gap:12px;border-bottom:1px solid var(--line);text-align:left}
+.provider{width:100%;padding:11px 6px;gap:12px;border-bottom:1px solid var(--line);text-align:left;border-radius:7px}
+.provider:hover,.provider:focus-visible{background:#f3f7ff}
+.provider>i{display:grid;place-items:center;width:34px;height:34px;background:#edf3ff;color:#2159df;border-radius:10px}
+.provider[data-source="chatgpt"]>i{color:#047c6a;background:#e3f8ef}
+.provider[data-source="claude"]>i{color:#ab4d26;background:#fff0e8}
+.provider[data-source="gemini"]>i{color:#6247ea;background:#f0eeff}
+.provider>svg:last-child{color:#7084a4}
+#tutor .group-label{font-size:11px;color:#5f718b;text-transform:uppercase;letter-spacing:1px;font-weight:650;margin:17px 0 3px}
+#tutor .privacy-note{font-size:12px;color:#65738a;margin-top:18px}
+#tutor .ready{color:#086844}
+#tutor #open-connected{display:inline-flex;align-items:center;gap:8px;color:white}
+#tutor ol{padding-left:20px}
+#setup h3:first-child{margin-top:0}
+#setup #setup-msg:not(:empty){padding:10px 12px;background:#fff5e3;border-radius:8px}
 .provider span{flex:1}
 .provider small{display:block;font-size:12px;color:#62728b;line-height:1.48;margin-top:3px}
 #setup .primary,#authlink{margin:12px 0}
@@ -52,7 +66,6 @@ body.tutoring .page{padding-inline:3vw}
 #question{border:0;outline:0;padding:0 8px 0 1px;resize:none;flex:1;font-size:14px}
 #ask{align-self:end;background:var(--blue);color:white;width:34px;height:34px;border-radius:9px}
 #privacy{margin-top:9px;font-size:11.5px;color:#61728c;line-height:1.47}
-#tutor textarea.prepared{font-size:12px}
 @media(min-width:901px) and (max-width:1340px){
  body.tutoring aside{display:none}
  body.tutoring main{margin-left:0}

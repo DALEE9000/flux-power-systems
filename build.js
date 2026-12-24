@@ -3,6 +3,13 @@ const read = p=>fs.readFileSync(p,'utf8')
 const put = (p,s)=>fs.writeFileSync(p,s)
 fs.mkdirSync('vendor/fonts',{recursive:true})
 const cp=(from,to)=>fs.copyFileSync('node_modules/'+from,'vendor/'+to)
+// Ship the verification library with the course. Launchers never run npm.
+cp('jose/LICENSE.md','jose-license.md')
+require('esbuild').buildSync({
+ stdin:{contents:"export {createRemoteJWKSet, jwtVerify} from 'jose'",resolveDir:process.cwd()},
+ bundle:true,format:'esm',platform:'node',target:'node22',outfile:'vendor/jose.mjs',
+ banner:{js:'// Generated from jose. See jose-license.md and build.js.'}
+})
 cp('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','inter.woff2')
 cp('@fontsource-variable/inter/LICENSE','inter-license.txt')
 cp('lucide-static/LICENSE','lucide-license.txt')

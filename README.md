@@ -4,7 +4,7 @@ On GitHub, select [Flux - Power Systems.html](./Flux%20-%20Power%20Systems.html)
 
 The HTML file contains all 40 lessons, 24 two-probe voltmeters, the offline course guide and the diagram renderer. You can share that one file with your study group. Optional readings and connected assistants use the internet.
 
-**Want ChatGPT or Claude to reply inside Flux?** Follow the [connected tutor setup](#optional-connected-mode-on-macos-or-windows). If you already installed the dependencies, run `npm run tutor` in the project folder and open the private link it prints.
+**For an AI tutor inside the course**, [download the full ZIP](https://github.com/DALEE9000/flux-power-systems/archive/refs/heads/master.zip), extract it and double-click **Start Flux.cmd** (Windows) or **Start Flux.command** (Mac). See [setup and account options](#optional-connected-mode-on-macos-or-windows).
 
 ## A first session
 
@@ -16,64 +16,36 @@ The HTML file contains all 40 lessons, 24 two-probe voltmeters, the offline cour
 
 ## Ask tutor
 
-Choose **Ask tutor** in the top bar. The initial **Course guide** uses local lesson search, worked examples, circuit calculations and diagrams. For example, ask “Why is there no voltage across the bulb with the switch open?” or “What if I close the switch and double the voltage?” The offline guide has a limited set of question types. Select the guide name above the conversation to change modes.
+Start Flux with the launcher below to choose a tutor beside the lesson. Select a provider, finish sign-in if prompted, and ask a question. The reply, equations and diagrams appear in the same panel. Change tutors by clicking the name above the chat. Each tutor and model has a separate conversation per lesson.
 
-- **Gemini Nano** uses the [on-device browser model](https://developer.chrome.com/docs/ai/prompt-api) when available. The browser may need a model download first.
-- **Use another chat** prepares a question with the course context for an existing ChatGPT conversation, custom GPT, Claude project, Gemini Gem or another assistant. Review and copy the prompt, send it in your own chat, then use **Paste an answer** to render its math and diagrams in Flux. This exchange is manual. It also works from the standalone file.
-- **ChatGPT and Claude Code** can answer directly in the course through the optional local server below. Plan eligibility and usage limits still apply. These connections do not import conversations or train a model on your data.
+Try opening the switch and asking “Why do both ends of the bulb read 3 V?” Then move a probe and ask “Why did the reading change?”
 
 ### Optional connected mode on macOS or Windows
 
-#### 1. Set up the project once
+1. [Download the full course ZIP](https://github.com/DALEE9000/flux-power-systems/archive/refs/heads/master.zip) and extract it. Install [Node.js 22.12 or newer](https://nodejs.org/en/download) once if needed. The course includes the sign-in library.
+2. Double-click **Start Flux.cmd** on Windows or **Start Flux.command** on Mac. Keep the launcher window open. Flux opens your browser with **Choose your tutor** already visible.
+3. Choose a tutor below. If you close the panel, click **Ask tutor** to reopen it. To finish, select **Stop local server** in the tutor picker and confirm, or press Ctrl+C in the launcher window.
 
-Skip this step if the project and its dependencies are already installed.
+**Use only your included allowance.** Flux has no subscription, API key field, paid fallback or automatic model retry. Connected questions count toward your provider’s limits. Turn off extra spending before you confirm the checkbox. Flux can’t verify all provider billing preferences.
 
-1. On [GitHub](https://github.com/DALEE9000/flux-power-systems), select **Code → Download ZIP** and extract the full project.
-2. Install [Node.js](https://nodejs.org/en/download) version 22.12 or later.
-3. Open Terminal on macOS or PowerShell on Windows. Type `cd` followed by a space, drag the extracted folder containing `package.json` into the window and press Enter.
-4. Install the tutor dependencies with this command.
+| Tutor | How to connect |
+| --- | --- |
+| ChatGPT | Disable app credit spending in [Settings → Usage](https://chatgpt.com/settings/usage). Click **Continue with ChatGPT**, authorize your personal plan in the browser, return to Flux and choose a model. [OpenAI’s guide](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites) explains how app limits work. |
+| Claude | Install the current [Claude Code CLI](https://code.claude.com/docs/en/setup). Select **Claude** to check your existing sign-in or sign in to your personal plan. Disable [extra usage](https://claude.ai/settings/usage) and select a model. [Claude plan limits](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan) apply. |
+| Gemini | Install [Antigravity CLI](https://antigravity.google/docs/install/?tab=cli) 1.6 or later. Select **Gemini**, sign in with a personal Google plan and turn off [AI credit overages](https://antigravity.google/docs/plans/). Flux requests overages off and stops if the CLI doesn’t report a recognized personal plan. |
+| Ollama | Start [Ollama](https://ollama.com/download) with a local model downloaded. Select a model on this computer. Flux only lists local GGUF models and skips cloud entries. |
+| Gemini Nano | Available in [supported browsers](https://developer.chrome.com/docs/ai/prompt-api). A model download may be needed. The model runs on your device. |
+| Course guide | Works offline with lesson search, calculations and diagrams. This is a limited study aid. |
 
-```sh
-npm ci --omit=dev --ignore-scripts
-```
+**If the course says “offline file”**, open the launcher in the extracted folder. The standalone HTML file supports the course guide and compatible on-device browser models. Direct account connections and Ollama use the launcher. The file and connected course save progress and notes separately.
 
-#### 2. Start the tutor each time you study
-
-From that same project folder, run
-
-```sh
-npm run tutor
-```
-
-Open the **private one-time link** printed in the terminal. Keep the terminal open while studying. Press Ctrl+C there to stop the server. It runs only on your computer at `127.0.0.1`. Keep the link private.
-
-Use the course tab opened by that link for direct replies. The standalone HTML file and the local server save progress and notes separately.
-
-#### 3. Check spending settings and connect
-
-Flux requires no API key or separate subscription. Connected questions count toward your provider’s usage limits. **Disable extra spending before sending a question.** Flux cannot check that setting and has no paid fallback. If you are unsure, use the offline guide or Gemini Nano.
-
-In the new course tab, click **Ask tutor → Course guide** and choose a provider.
-
-**ChatGPT**
-
-1. Turn off credit spending by apps in [ChatGPT Settings → Usage](https://chatgpt.com/settings/usage). An app limit below 100% also blocks credit use, as explained in [OpenAI’s plan usage guide](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites).
-2. Choose **ChatGPT → Continue with ChatGPT**. Sign in and authorize use of your eligible personal plan.
-3. Return to Flux, select a model, confirm your spending settings and click **Use ChatGPT**. To disconnect, reopen the ChatGPT option and sign out.
-
-**Claude Code**
-
-1. Install [Claude Code](https://code.claude.com/docs/en/setup) and run `claude auth login` in a separate terminal to sign in with your personal subscription.
-2. Turn off [extra usage in Claude settings](https://claude.ai/settings/usage). [Anthropic’s guide](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan) explains how subscription limits apply.
-3. Choose **Claude Code → Check local sign-in**. Confirm your spending settings and click **Use Claude Code**. Flux runs Claude in text-only mode with tools disabled.
-
-**Gemini** works without the server. Choose **Use another chat → Gemini → Prepare questions here** to copy the lesson context into your Gemini account and paste the answer back. Choose **Gemini Nano** for an on-device model where available.
+**If the launcher doesn’t open**, open Terminal or PowerShell in the project folder and run `npm run tutor`. If the browser doesn’t open automatically, use the private one-time link printed there. Keep that link private. The server only listens on `127.0.0.1`.
 
 ### Context and privacy
 
-Each connected question includes a lesson index, selected lesson excerpts, current controls and meter readings, and up to six recent messages in that lesson, including any answers you pasted. Lesson notes, bookmarks and progress are excluded. Clear the chat before switching providers if you do not want to share earlier messages. Chat history lasts for the page session. The provider’s own data handling rules still apply. Treat generated answers and diagrams as suggestions and compare them with the lab.
+Each question includes lesson excerpts, an outline, controls, meter readings and up to six recent messages from that tutor and lesson. Private notes, bookmarks and progress are excluded. Flux starts a new course conversation with your chosen model. It cannot import a custom GPT, Claude project, Gemini Gem or prior web chat. Flux keeps chat history in memory until you reload or close the tab. Your provider and installed apps may retain their own records. Check generated answers against the lab.
 
-ChatGPT uses the [official local app sign-in flow](https://developers.openai.com/siwc/token-sharing-open-source). Flux holds tokens in server memory. Registration identifiers and the random host ID are in `~/.flux-tutor/registrations.json`, outside the project. Claude Code manages its own sign-in. No background inference runs when you open a lesson.
+ChatGPT uses the [official local app sign-in flow](https://developers.openai.com/siwc/token-sharing-open-source). Flux holds tokens in server memory. Registration identifiers and the random host ID are in `~/.flux-tutor/registrations.json`, outside the project. Claude Code and Antigravity CLI manage their own sign-ins. No background inference runs when you open a lesson.
 
 ## The sequence
 
@@ -100,7 +72,7 @@ ChatGPT uses the [official local app sign-in flow](https://developers.openai.com
 
 [The editable version](index.html) loads the local source files and bundled vendor assets. No server or package installation is needed to run either version.
 
-With Node.js, npm and Google Chrome available, use `npm ci` and `npm test` to rebuild the single-file edition and run model and browser checks. Use `npm run build` after editing. The browser tests use an isolated headless profile. Tutor tests simulate provider responses without consuming subscription usage.
+With Node.js, npm and Google Chrome available, use `npm ci` and `npm test` to rebuild the single-file edition and run model and browser checks. Use `npm run build` after editing. The build also bundles the JWT verification library from `jose` into `vendor/jose.mjs` and includes its license. The browser tests use an isolated headless profile. Tutor tests simulate provider responses without consuming subscription usage.
 
 The chapters are in `course.js` and `systems.js`. Models live in `models.js` and `grid.js`. The bench, motion views and grid explorer share the same display units as the models.
 

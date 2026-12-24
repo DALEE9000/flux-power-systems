@@ -20,9 +20,9 @@ function lesson(title,dek,heading,idea,math,derive,example,limit,task,quiz,why){
 const tex=String.raw
 lesson('The simplest circuit','Explore how a battery, a switch, and a light bulb work together in a closed loop.',
  'What makes the bulb light up?',
- 'Close the switch and the battery sets up an electric field along the conducting path. Mobile charges already in the wire begin to drift. The filament resists that motion, heats up, and glows.|This is direct current (DC), flowing in one direction. The battery supplies energy. The wire provides a path. The switch breaks or restores that path. Open it and the current stops everywhere after a short transient, even though the battery still has voltage.',
+ 'Let’s close the switch first. The wire and the filament already contain mobile electrons. As the electric field changes around the circuit, those electrons begin to drift. In the filament they give up energy to the material, and the hot filament glows.|Open the switch again. A little charge redistributes itself on the surfaces of the conductors. Soon the current has ceased, yet an electric field persists across the gap. We can have a voltage with no steady current at all. Let’s see just where that voltage shows up.',
  tex`I_\mathrm{closed}=\frac{V}{R}\qquad I_\mathrm{open}=0`,
- 'Assume a steady state. Charge cannot keep piling up anywhere, so the same current I passes every point in this one loop.|Each coulomb gains V joules in the source. In a resistive bulb it gives up IR joules. Balance those contributions to get V − IR = 0. With the switch open, the battery still maintains V. The bulb drop IR is then zero, so the voltage across the open contacts also equals V.',
+ 'Suppose the bulb has settled down to a steady glow. For each coulomb that goes round the loop, the battery supplies V joules. Where does that energy end up? In our ideal wires and closed switch there’s nowhere for it to go, so the bulb gets the lot.|The bulb’s resistance tells us how much voltage we need for a given current. Here the drop is IR, so IR must equal the battery voltage V. Open the switch and the steady current is zero. The battery still has its voltage, and now the entire drop is across the gap.',
  'A flashlight switch can sit on either side of the lamp. At 3 V and 6 Ω the closed loop carries 0.5 A. Moving the switch to the return wire changes nothing.',
  'The pack is an adjustable ideal source. The bulb has fixed resistance, although hot tungsten is more resistive. Dots show conventional current, opposite electron drift in metal. Brightness and speed are illustrative.',
  'Open the switch while the battery voltage is positive. Compare the battery, bulb and switch readings.',
@@ -30,7 +30,7 @@ lesson('The simplest circuit','Explore how a battery, a switch, and a light bulb
  'Both meters compare the same two potentials. With zero current, the filament drops zero volts. One gap contact is at 3 V and the other at 0 V. These readings describe the same difference and do not add to 6 V.')
 lesson('Charge and current','Count what crosses one cut in the wire, then change how long you count.',
  'What does an ammeter count?',
- 'Picture an imaginary plane slicing a wire. Count the net positive charge crossing it each second. That rate is current. One ampere means one coulomb per second.|The metal is already full of mobile electrons. Their small average drift can carry a large current because there are so many of them. Electrical disturbances travel much faster than the drift.',
+ 'Draw a line across the wire. Imagine an entire cross section through that line. In one second, how much charge crossed it? Count crossings one way as positive and the other way as negative. An electron going to the left counts just as much as an equal positive charge going to the right.|Most of the frantic motion cancels out in this count. A very slight drift of an enormous number of electrons will do nicely. That’s why a lamp can light promptly even though any particular electron makes very little headway along the wire.',
  tex`I=\frac{dq}{dt}\quad\Rightarrow\quad \Delta q=\int_0^t I\,dt=It`,
  'Give one direction a positive sign and subtract any reverse crossings. Divide the resulting charge by the observation time to get the average.|Shrink the interval to define instantaneous current. The area under a current versus time curve recovers charge. Here the area is a rectangle.',
  'A 2 Ah cell has a nominal charge capacity of 7,200 C. An ideal 0.5 A load would run for four hours. Energy capacity also depends on voltage.',
@@ -40,7 +40,7 @@ lesson('Charge and current','Count what crosses one cut in the wire, then change
  'Charge is conserved. A persistent difference would steadily charge the wire between the meters.')
 lesson('Voltage and potential','Give the same amount of charge a different amount of energy.',
  'Why does a battery need two terminals?',
- 'Voltage compares two points. It tells us the change in electric potential energy per unit positive charge. Picking a zero for potential is bookkeeping. The physically meaningful part is the difference.|Chemical reactions sustain charge separation inside a battery. This costs chemical energy and sustains the potential difference that can do work outside it.',
+ 'You get 7 V, of course. Now call the negative terminal zero, and the positive one becomes 3 V. The voltmeter patiently subtracts one number from the other and gives you exactly the same answer both times.|Here’s the physical content of that answer. Moving one coulomb of positive charge from the lower potential to the higher one increases its electric potential energy by 3 joules. Inside the battery, chemical reactions supply that energy.',
  tex`\Delta V=-\int_a^b\mathbf E\cdot d\boldsymbol\ell=\frac{\Delta U}{q}`,
  'A field exerts force qE on a test charge. Integrate force along a path to get the work done by the field.|Potential energy falls by that work. Divide by q to remove the size of your test charge. The lab reports the positive energy supplied for a rise through the source.',
  'A 12 V supply moving 5 C transfers 60 J. A 5 V supply moving the same charge transfers 25 J. A voltmeter spans the two points of interest.',
@@ -50,7 +50,7 @@ lesson('Voltage and potential','Give the same amount of charge a different amoun
  'Subtracting the two new potentials cancels the common offset.')
 lesson('Resistance and Ohm’s law','Change the resistance and watch the slope of the current–voltage curve.',
  'How do we limit a current?',
- 'A field accelerates charge carriers between collisions. Scattering transfers energy to the material. In many conductors at fixed temperature, drift speed is proportional to field strength.|A longer conductor puts more material in the way. A thicker conductor makes room for more carriers side by side. A resistor packages a reproducible combination of material and geometry.',
+ 'Double the length of a uniform wire at fixed voltage. Now the same potential drop is spread over twice the distance. The field is half as strong, and in an ohmic material the carriers drift half as fast.|Double the cross-sectional area instead. The field hardly changes, but twice as many carriers can get through side by side. These two little experiments already tell us how length and area must enter the resistance.',
  tex`I=\sigma A\frac{V}{\ell}\quad\Rightarrow\quad R=\frac{\ell}{\sigma A}=\frac VI`,
  'With uniform conductivity σ, current density is J = σE. A uniform wire of length ℓ has E ≈ V/ℓ. Multiply J by cross section A to get the total current.|Gather the geometric and material constants into R. On a graph of I against V the slope is conductance, 1/R, measured in siemens.',
  'To limit a branch to 0.2 A with 4 V across it, you need 20 Ω. Its heat dissipation is the next design question.',
@@ -60,7 +60,7 @@ lesson('Resistance and Ohm’s law','Change the resistance and watch the slope o
  'Cross-sectional area scales with diameter squared. Four times the area gives one quarter of the resistance.')
 lesson('Power and energy','Link the rate of energy transfer to the reading on an electricity bill.',
  'Why can a small load use so much energy?',
- 'Power measures how quickly energy changes hands. A watt is a joule every second. Duration then determines how much energy the device uses.|In a resistor, electrical work ends up as heat. Driving the same resistance at twice the voltage moves twice the charge per second and gives each coulomb twice the energy.',
+ 'The kettle used 20 watt-hours. The lamp catches up in two hours. To work out what you owe the power company, you need to know how long each appliance ran.|Now ask which appliance puts the heavier demand on the wiring while it’s on. At the same supply voltage the kettle draws 120 times the current. That’s a rather different question, and for this one a clock is no help at all.',
  tex`P=\frac{dW}{dq}\frac{dq}{dt}=VI=\frac{V^2}{R},\qquad W=Pt`,
  'For a load with current entering its positive terminal, V is the energy absorbed per coulomb. Multiply by coulombs per second and the charge units cancel.|Integrate power over time. With time in hours the result is watt-hours. One kilowatt-hour is 3.6 million joules.',
  'A 10 W network router left on for 24 hours uses 240 Wh. A 1,200 W kettle uses the same energy in 12 minutes.',
@@ -69,10 +69,10 @@ lesson('Power and energy','Link the rate of energy transfer to the reading on an
  'Double current through a fixed resistor. Heating power changes by…|2×|4×|½×',
  'Substitute V = IR into VI. The same current appears twice, giving I²R.')
 lesson('Series circuits','Split a 12 V supply between two resistors that share a single path.',
- 'Who gets the bigger voltage drop?',
- 'A chain with no branches has just one current. Both components pass the same charge, but the larger resistance takes more energy from each coulomb.|Replace the chain by one resistor that draws the same current at its terminals. That replacement is the simplest example of an equivalent circuit.',
- tex`12=IR_1+IR_2\quad\Rightarrow\quad I=\frac{12}{R_1+R_2}`,
- 'Walk once around the loop. Add the source rise and subtract each drop. Returning to the same point requires a net change of zero.|Factor out the common current. The equivalent resistance is the sum. The ratio of drops equals the ratio of resistances.',
+ 'Why should the two currents agree?',
+ 'Watch the short piece of wire between the resistors. If 1 A came in and only 0.9 A went out, it would acquire 0.1 coulomb every second. Even a tiny excess changes the electric field. In this circuit the middle potential rises, reducing the first current and increasing the second.|Once the charge in that little piece of wire stops changing, the two currents have to agree. The resistors can still heat up quite differently. Each coulomb gives up twice as much energy in the 8 Ω resistor as it does in the 4 Ω one.',
+ tex`\begin{gathered}\frac{dQ}{dt}=I_1-I_2=0\quad\Rightarrow\quad I_1=I_2=I\\12=IR_1+IR_2\quad\Rightarrow\quad I=\frac{12}{R_1+R_2}\end{gathered}`,
+ 'Let Q be the charge on the wire joining the resistors. The rate at which Q grows is what flows in minus what flows out. Once Q is steady, we can call both currents I. Now walk around the loop. The battery raises the potential by 12 V and the resistors must bring you back to your starting point.|Factor out I. From the battery’s point of view we might just as well have used one resistor of resistance R₁ + R₂. We call it the equivalent resistance. Each drop is proportional to its own resistance because the current is the same.',
  'A long extension lead adds resistance in series with a load. At 5 A a 0.4 Ω round trip loses 2 V before the load gets its share.',
  'The wires in this lab have zero resistance. Both explicit resistors are ohmic.',
  'Make the first drop 8 V and the second 4 V.',
@@ -80,7 +80,7 @@ lesson('Series circuits','Split a 12 V supply between two resistors that share a
  'Both carry I. The larger R dissipates more I²R.')
 lesson('Parallel branches','Connect two loads to the same 12 V rails and account for every ampere.',
  'Why can one device stay on?',
- 'Two paths between the same nodes share their voltage. Each path draws the current set by its own resistance. Opening one path leaves the other connected.|At the split, charge arriving each second must equal charge leaving each second. The source must supply the sum of the branch currents.',
+ 'Put one probe at either end of the first resistor. To measure the second, slide both probes along the connecting wires. With ideal wires the reading cannot change. We’ve just proved that parallel branches have the same voltage.|Now try the 8 Ω and 4 Ω pair on 12 V. The first takes 1.5 A and the second takes 3 A. Follow the wire back toward the battery, past the fork. How much charge must pass there each second to supply both branches?',
  tex`I=\frac V{R_1}+\frac V{R_2}\qquad R_\mathrm{eq}=\frac{R_1R_2}{R_1+R_2}`,
  'A single replacement must draw that same sum at voltage V. Divide by V to see why conductances add.|Take the reciprocal. The parallel equivalent is smaller than either positive branch resistance, because adding a path increases total current.',
  'A vehicle’s 12 V fan and interior lights can operate independently. Their shared supply lead still carries the sum.',
@@ -90,7 +90,7 @@ lesson('Parallel branches','Connect two loads to the same 12 V rails and account
  'The first branch still sees the full 12 V. Only the second branch and total current change.')
 lesson('Kirchhoff’s laws','Find a junction voltage when two supplies feed a common load.',
  'How many unknowns are there?',
- 'Connect a 12 V source through R₁ and a 6 V source through R₂ to the same node. A 6 Ω load returns to the common zero. Knowing one junction voltage determines all three currents.|Kirchhoff’s current law balances charge at a node. His voltage law balances rises and drops around a loop. Using node potentials makes that second balance automatic here.',
+ 'Give the junction a trial potential, say 7 V. The 6 V source is now at the lower end of a 1 V drop, so current runs toward it. Try 5 V and the current reverses. Our one unknown, the junction potential, settles the direction and size of every branch current.|How do we find the right trial value? Include the current down through the 6 Ω load. If more charge is arriving than leaving, our guess is too low. The value that makes the two rates agree is the solution of Kirchhoff’s current law.',
  tex`\frac{12-v}{R_1}+\frac{6-v}{R_2}=\frac{v}{6}`,
  'Choose incoming source currents as positive. Subtract the junction potential from each known supply potential and divide by that branch resistance.|Collect terms in v. Divide 12/R₁ + 6/R₂ by 1/R₁ + 1/R₂ + 1/6. A negative source current means charge returns into that source.',
  'Shared DC supplies can push current into one another. When the junction rises above 6 V, the lower source absorbs power in this model.',
@@ -100,7 +100,7 @@ lesson('Kirchhoff’s laws','Find a junction voltage when two supplies feed a co
  'An arrow is a reference. A negative answer selects the opposite direction.')
 lesson('The loaded divider','Find out why a sensor voltage changes as soon as you measure it.',
  'Can the meter change the answer?',
- 'A pair of resistors turns a supply into a fraction of itself. The meter or next circuit draws a little current through its input resistance, creating a second path across the bottom resistor.|Keep the top resistor at 10 kΩ and the supply at 10 V. Compare the predicted output with and without that extra path.',
+ 'The meter in this experiment has a resistance of its own. At 10 kΩ it gives the current a second path just like the lower 10 kΩ resistor. Together those two paths look like 5 kΩ.|The upper resistor is still 10 kΩ. So the lower part now gets one third of the supply. Increase the meter resistance and watch the missing volts reappear. The ideal probes in the toolbar let you inspect this experiment without adding a third path.',
  tex`R_b=R_2\parallel R_m\qquad V_o=10\,\frac{R_b}{10+R_b}`,
  'Use kΩ throughout. Combine the meter resistance Rₘ and lower resistance R₂ in parallel. The top resistor is then in series with that equivalent.|Multiply the series current by the bottom equivalent. Let Rₘ approach infinity to recover the unloaded result.',
  'With two 10 kΩ resistors you expect 5 V. A 10 kΩ input reduces the lower equivalent to 5 kΩ, so the reading becomes 3.33 V.',
@@ -110,7 +110,7 @@ lesson('The loaded divider','Find out why a sensor voltage changes as soon as yo
  'A large parallel resistance draws little current and leaves the measured voltage nearly unchanged.')
 lesson('Thévenin equivalents','Replace a complicated supply by two numbers seen from its terminals.',
  'What can a load know about a source?',
- 'Look into two terminals of a linear network. The output voltage falls along a straight line as the load draws current. Two measurements determine the entire line.|Its intercept is the open-circuit voltage. The negative slope is the internal resistance. A 12 V ideal source in series with that resistance reproduces the terminal behavior.',
+ 'For the linear source in this experiment, plot terminal voltage against current. Two distinct readings fix a straight line. Read its intercept and you have the voltage with the terminals open. Take the negative of its slope and you have a resistance.|Put an ideal battery of that voltage in series with that resistance. As far as your load can tell, this little circuit does everything the box did. You’ve found a Thévenin equivalent. The original contents of the box are still anyone’s guess.',
  tex`V=V_{th}-IR_{th}\qquad P_L=\frac{V_{th}^2R_L}{(R_{th}+R_L)^2}`,
  'Insert V = I × Rₗ for the load and solve for current. Then multiply I² by the load resistance.|Differentiate load power with respect to Rₗ. Its derivative has the sign of Rₜₕ − Rₗ. Maximum power occurs at equality, where half the source power is lost internally.',
  'A battery reads 12 V at rest and 11 V while supplying 2 A. The inferred 0.5 Ω series resistance predicts 10 V at 4 A if the line stays linear.',
@@ -120,7 +120,7 @@ lesson('Thévenin equivalents','Replace a complicated supply by two numbers seen
  'The terminal equation contains just two parameters. Internal topology is unidentifiable from that line alone.')
 lesson('Capacitors','Change plate area and spacing to see how geometry stores electric energy.',
  'Why put an insulator between conductors?',
- 'Move charge off one plate and onto the other. The gap prevents direct conduction while the opposing charges establish an electric field. More charge raises the voltage, making each extra coulomb harder to move.|Wide plates spread charge out. A narrow gap reduces the voltage for a given field. Both let us store more charge per volt, the quantity called capacitance.',
+ 'Connect each plate to a different battery terminal. The battery removes electrons from one plate and supplies them to the other by way of the external wires. No electron has to make the trip across the gap.|Disconnect the battery and the separated charges remain. There’s an electric field in the gap, and it takes work to set it up. Now we have a device that can give some of that work back. How much charge can we separate for each volt we apply?',
  tex`C=\frac qV=\frac{\epsilon_0 A}{d}\qquad U=\int_0^q\frac{q'}C\,dq'=\tfrac12 CV^2`,
  'Gauss’s law gives a nearly uniform field E = q/(ε₀A) between broad vacuum plates. Integrate across gap d to obtain V = Ed. Divide q by V to isolate geometry.|The charging voltage starts at zero and rises linearly to V. Its average is V/2, giving stored energy qV/2. The lab fixes V at 10 V.',
  'A touch sensor detects a change of capacitance near your finger. Practical capacitors pack large areas into a small volume with thin dielectric layers.',
@@ -130,7 +130,7 @@ lesson('Capacitors','Change plate area and spacing to see how geometry stores el
  'Both the charge and the average charging voltage double.')
 lesson('The RC time constant','Follow a capacitor as it charges from a 5 V supply through a resistor.',
  'Why does charging slow down?',
- 'Initially the empty capacitor has zero voltage, so the resistor sees the whole supply. As charge accumulates, the capacitor’s opposing voltage leaves less to drive current.|The remaining gap shrinks by the same fraction in each equal interval. That signature gives an exponential. Use the time control to sample the curve.',
+ 'That last tenth of a volt drives just one tenth as much current. The nearer the capacitor gets to its final voltage, the more slowly it approaches it. This is a lovely way to recognize an exponential before doing any calculus.|Watch the gap between the curve and the 5 V line. In equal intervals the gap shrinks by the same fraction. A good clock for this particular experiment is the time it takes the gap to fall to 1/e of its original size.',
  tex`C\frac{dv}{dt}=\frac{5-v}{R}\quad\Rightarrow\quad v(t)=5(1-e^{-t/RC})`,
  'Differentiate q = Cv and equate the result to the resistor current. Divide by 5 − v and integrate from zero voltage.|The product RC has units of seconds. After one time constant 1/e of the gap remains. For discharge through R, replace the source by zero and start at v₀ to obtain v₀ exp(−t/RC).',
  'A sensor input with 10 kΩ and 100 µF has a 1 s time constant. It takes about 3 s to reach 95% of a step.',
@@ -140,7 +140,7 @@ lesson('The RC time constant','Follow a capacitor as it charges from a 5 V suppl
  'Each time constant multiplies the remaining gap by e⁻¹.')
 lesson('Magnetic fields','Wind a current path into a coil so the fields of individual turns reinforce.',
  'Why wind the wire?',
- 'A current produces a circulating magnetic field. Wrap the wire around a cylinder and the contributions inside point along a common axis. Reversing current reverses the field.|A coil concentrates magnetic flux in a useful place. Flux is the integral of the normal field over an area, measured in webers. Linking many turns to that flux is the key to induction.',
+ 'Bend the wire into a loop. At the center, the field from the far side points the same way as the field from the near side. Check it with your right hand. The current reverses direction across the loop, but so does the direction from the wire to the center.|Wind a second turn and you get the same contribution all over again. That’s the appeal of a coil. We get to use the same current many times. Reverse it in the lab and see what becomes of the field.',
  tex`\oint\mathbf B\cdot d\boldsymbol\ell=\mu_0 NI\quad\Rightarrow\quad B\simeq\mu_0NI/\ell`,
  'Choose a rectangular integration path with one long side inside an ideal long solenoid and one outside. The outside field is small and the end segments are transverse.|The inside contribution is Bℓ. The loop encloses N turns carrying current I. Our coil is 20 cm long, with μ₀ ≈ 1.257 × 10⁻⁶ H/m.',
  'In a relay, energizing a coil attracts an iron armature to operate a separate switch. Iron concentrates flux, but can saturate.',
@@ -150,7 +150,7 @@ lesson('Magnetic fields','Wind a current path into a coil so the fields of indiv
  'Ampère’s loop now encloses twice the total current.')
 lesson('Inductors and current','See why a coil resists sudden changes in current and stores energy in a field.',
  'What keeps current from jumping?',
- 'Current builds a magnetic field. When that field changes, the coil develops an induced voltage opposing the change. An inductor packages this effect using many linked turns.|Connect a series resistor and coil to 12 V. Initially almost all the voltage is across the coil. At steady current the ideal coil has no voltage drop.',
+ 'The growing current changes the magnetic field through every turn of the coil. That changing field induces an electromotive force that opposes the increase. To make the current grow faster you have to supply more voltage.|At the outset the resistor carries no current, so the whole 12 V is available to change the current in the coil. As the current grows, the resistor takes a larger share. Eventually there’s no voltage left across the coil, and the current is steady.',
  tex`12=Ri+L\frac{di}{dt}\qquad i(t)=\frac{12}{R}(1-e^{-tR/L})`,
  'Define flux linkage λ as the sum of the fluxes linking all turns. In a linear coil λ = Li. The passive terminal voltage is dλ/dt.|Solve the first-order equation for zero initial current. The time constant is L/R. Integrating coil power Li di/dt gives stored energy Li²/2.',
  'A relay coil of 100 mH carrying 1 A stores 0.05 J. When a switch opens, the field collapses. A flyback diode can provide a path for the decaying current.',
@@ -160,7 +160,7 @@ lesson('Inductors and current','See why a coil resists sudden changes in current
  'The integral of voltage equals L times the change in current. A finite voltage acting for zero time cannot supply it.')
 lesson('LC resonance','Trade energy between electric and magnetic fields and tune the exchange rate.',
  'How can a circuit oscillate by itself?',
- 'An initially charged capacitor pushes current into a coil. As the capacitor reaches zero voltage, the coil still carries current. That current charges the capacitor with reversed polarity.|At each end of the swing all the energy is electric. Halfway between those extremes it is magnetic. Resistance would gradually turn this motion into heat.',
+ 'The coil still has a magnetic field, and the current keeps going. In a moment the capacitor has begun to charge again, this time with the opposite polarity. Eventually all the energy is back in the electric field and the current is zero.|Now the capacitor discharges the other way. If you’ve solved the mass on a spring, you’ve already done the mathematics of this circuit. Charge plays the part of displacement and current the part of velocity. Where would you put the friction?',
  tex`L\ddot q+q/C=0\qquad f_0=\frac{1}{2\pi\sqrt{LC}}`,
  'Choose q on one capacitor plate and i = dq/dt into it. Sum the capacitor and inductor voltages around the loop.|Insert a cosine trial solution. Its second derivative gives −ω²q, so ω² = 1/(LC). Divide radians per second by 2π to obtain hertz.',
  'A radio tuner selects a frequency by changing capacitance. In a grid, a capacitor bank and line inductance can also amplify a troublesome harmonic.',
@@ -170,7 +170,7 @@ lesson('LC resonance','Trade energy between electric and magnetic fields and tun
  'Frequency is inversely proportional to the square root of capacitance.')
 lesson('Sine waves and RMS','Compare the peak voltage of an AC source to its equivalent heating voltage.',
  'How can a zero-average voltage heat a wire?',
- 'Alternating current (AC) reverses periodically. A sinusoid reverses sign twice per cycle. A resistor’s current reverses with it, so the product stays positive. Equal heating is a useful way to compare AC with DC.|The root mean square is the DC value that delivers the same average power to a fixed resistor. Frequency counts full cycles per second.',
+ 'With alternating current (AC), the flow reverses periodically. When the voltage changes sign, so does the current through the heating element. Multiply the two and the power is positive on both halves of the cycle. The element heats up quite happily.|What steady voltage would heat it just as much? Average the square of the alternating voltage, since the power is proportional to that square. Then take the square root to get back to volts. That explains the rather ungainly name root mean square.',
  tex`V_\mathrm{rms}=\sqrt{\frac1T\int_0^T v^2dt}=\frac{V_\mathrm{pk}}{\sqrt2}`,
  'Start with v = Vₚₖ sin(2πft) and T = 1/f. Squaring removes the sign. The identity sin²x = (1 − cos 2x)/2 leaves a mean of 1/2 over one cycle.|Take the square root to return to volts. For a nonsinusoidal waveform the integral still works, though the √2 shortcut generally fails.',
  'A 120 V RMS sine wave reaches about 170 V in each direction. A 60 Hz cycle lasts 16.7 ms.',
@@ -180,7 +180,7 @@ lesson('Sine waves and RMS','Compare the peak voltage of an AC source to its equ
  'The time axis compresses but the mean of the squared waveform over each cycle is unchanged.')
 lesson('Phasors and impedance','Use a rotating complex number to account for a current that lags voltage.',
  'Why bring complex numbers into the lab?',
- 'Sinusoids of the same frequency differ by scale and angle. Keep those two numbers as a complex phasor and suppress their shared rotation. Differentiation becomes multiplication by jω, where j² = −1.|A resistor contributes R. An inductor contributes jωL, and a capacitor 1/(jωC). Impedance Z combines these into a single complex ratio of voltage to current.',
+ 'They occur a quarter of a cycle apart. You could add the two functions of time and hunt for the maximum, but there’s a particularly nice shortcut. Represent each sinusoid by the projection of a rotating arrow.|Both arrows turn at the same rate. Freeze the picture, add the arrows, and let the sum rotate. Its projection gives the sum of the original signals at every instant. A complex number is a convenient way of keeping track of one of these arrows, or phasors.',
  tex`Z=R+j\omega L\qquad \underline I=\frac{120}{Z}\qquad \phi=\tan^{-1}\frac{\omega L}{R}`,
  'Write a sinusoid as the real part of a complex exponential. Substituting into v = Ri + L di/dt gives the impedance of a series RL load.|At 60 Hz use ω = 2π60. Divide 120 V by the length of Z for RMS current. Subtract its angle from the source angle. The current lags by φ.',
  'A motor winding draws a delayed current. Even if its copper resistance is small, inductive reactance can limit the operating current.',
@@ -190,7 +190,7 @@ lesson('Phasors and impedance','Use a rotating complex number to account for a c
  'Differentiation of a faster sinusoid increases the voltage needed for the same current amplitude.')
 lesson('Real and reactive power','Separate energy delivered to a load from energy returned each cycle.',
  'Why size equipment in volt-amperes?',
- 'A delayed current sometimes has the opposite sign to the voltage. Instantaneous power then goes negative and energy returns to the source. Only the average does net work.|Apparent power is the product of RMS magnitudes. Its real component P is measured in watts. Reactive power Q in var describes the quadrature component. Positive Q here means an inductive load.',
+ 'Back toward the source. A field that took energy to establish can return it as it subsides. Average over a cycle and those little withdrawals and deposits cancel. What remains is the real power P that the motor takes on average.|The cable still carries current during the return trip. Its heating depends on the full RMS current. That’s why the person sizing the cable wants to know the apparent power, the product of RMS voltage and current, as well as the motor’s useful output.',
  tex`\underline S=\underline V\underline I^*=P+jQ,\quad P=VI\cos\phi,\quad Q=VI\sin\phi`,
  'Multiply √2 V sin ωt by √2 I sin(ωt − φ). Product-to-sum identities give VI[cos φ − cos(2ωt − φ)]. The oscillation averages to zero.|Taking the complex conjugate of current selects the voltage-minus-current angle. The resulting triangle has hypotenuse VI. Here V = 120 V at 60 Hz.',
  'A 10 A motor on 120 V at power factor 0.8 draws 1,200 VA while taking 960 W. The conductors must still carry 10 A.',
@@ -200,7 +200,7 @@ lesson('Real and reactive power','Separate energy delivered to a load from energ
  'Energy flows both ways over the cycle. The average is VI cos 90° = 0.')
 lesson('Power factor correction','Supply part of a motor’s reactive demand locally and watch the feeder current.',
  'Why add a capacitor beside a motor?',
- 'An inductive motor needs a lagging component of current. A shunt capacitor draws leading current. At their junction those components cancel in part, so the upstream wire carries less current.|The motor still takes 10 kW. Adjust the capacitor bank and watch what happens when you go past exact cancellation.',
+ 'The motor still takes 10 kW. Its magnetic field borrows energy during part of each cycle and returns it later. A nearby capacitor can handle much of that exchange, saving the current a round trip along the supply cable.|Increase the capacitor setting until the line current reaches a minimum. Now go a little farther. The current rises again, and the sign of the net reactive power tells you what you’ve overdone.',
  tex`Q_{net}=Q_L-Q_C\qquad I=\frac{\sqrt{P^2+Q_{net}^2}}{V}`,
  'Add complex powers at the junction. The capacitor contributes negative Q and zero average power. Compute the magnitude of the sum and divide by 240 V.|For a capacitor the current magnitude is ωCV. Thus its reactive magnitude is ωCV². This converts a required var rating into capacitance at a specified frequency.',
  'Correcting a 10 kW, 7.5 kvar single-phase load to unity power factor reduces current from 52.1 A to 41.7 A. Wire losses fall with its square.',
@@ -210,7 +210,7 @@ lesson('Power factor correction','Supply part of a motor’s reactive demand loc
  'The net reactive term becomes negative. Its square still increases the magnitude of apparent power.')
 lesson('Three-phase power','Offset three equal waves by a third of a cycle and combine their power.',
  'Why use three phases?',
- 'Place three identical windings 120 electrical degrees apart. Their voltages peak at different times. With equal resistive loads the three instantaneous powers add to a constant.|A wye connection ties one end of each winding to a neutral point. Under balance the three line currents sum to zero. A line-to-line voltage is the difference of two phase voltages.',
+ 'Put three identical windings 120 electrical degrees apart and give them identical resistive loads. Each power curve still has its two dips. Add the three curves and the ripples cancel exactly.|Join one end of each winding to a common point, the neutral. This is a wye connection. Under balanced conditions the three currents add to zero there. But what will a voltmeter read if you put its probes on two different lines?',
  tex`V_{LL}=\sqrt3 V_{ph}\quad\Rightarrow\quad P=3V_{ph}I\cos\phi=\sqrt3 V_{LL}I\cos\phi`,
  'By the cosine rule, two equal phasors separated by 120° have a difference of magnitude √3 times either length.|Add three phase powers. Their double-frequency terms are equally spaced around a circle and cancel. For a delta load each winding instead sees line voltage and the line current is √3 times the phase current.',
  'A 400 V three-phase resistive heater drawing 10 A per line takes about 6.93 kW. The same field geometry will produce smooth motor torque.',

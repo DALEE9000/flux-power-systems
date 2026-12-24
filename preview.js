@@ -20,8 +20,8 @@ const { chromium }=require('playwright-core'),path=require('path'),fs=require('f
  if(mode?.includes('meter')){if(mode.includes('schematic'))await page.locator('[data-id=schematic]').click();if(id==='1')await page.locator('[data-index="0"]').click();await page.locator('#measure').click()}
  if(mode?.includes('tutor')){
   await page.locator('#tutor-launch').click()
-  if(mode.includes('ask'))await page.locator('#thread .suggestion').click()
-  if(mode.includes('settings'))await page.locator('#connection').click()
+  if(mode.includes('ask')){await page.locator('[data-source=offline]').click();await page.locator('#thread .suggestion').click()}
+  if(mode.includes('connect'))await page.locator('[data-source=chatgpt]').click()
  }
  await page.waitForTimeout(300)
  await page.screenshot({path:`.qa/${x}.png`,fullPage:mode==='math'})
