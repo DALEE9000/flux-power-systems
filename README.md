@@ -4,6 +4,8 @@ On GitHub, select [Flux - Power Systems.html](./Flux%20-%20Power%20Systems.html)
 
 The HTML file contains all 40 lessons, 24 two-probe voltmeters, the offline course guide and the diagram renderer. You can share that one file with your study group. Optional readings and connected assistants use the internet.
 
+**Want ChatGPT or Claude to reply inside Flux?** Follow the [connected tutor setup](#optional-connected-mode-on-macos-or-windows). If you already installed the dependencies, run `npm run tutor` in the project folder and open the private link it prints.
+
 ## A first session
 
 1. In **The simplest circuit**, open the switch. Select **Voltmeter** and compare **Battery**, **Bulb** and **Switch**. With the 3 V supply you should read 3 V, 0 V and 3 V respectively. In **Schematic**, measure each bulb terminal relative to battery −. Both read +3 V. Their difference is zero.
@@ -22,20 +24,50 @@ Choose **Ask tutor** in the top bar. The initial **Course guide** uses local les
 
 ### Optional connected mode on macOS or Windows
 
-Download and extract the full project using **Code → Download ZIP**. Install Node.js 22.12 or later. In Terminal or PowerShell, open the project directory containing `package.json` and run
+#### 1. Set up the project once
+
+Skip this step if the project and its dependencies are already installed.
+
+1. On [GitHub](https://github.com/DALEE9000/flux-power-systems), select **Code → Download ZIP** and extract the full project.
+2. Install [Node.js](https://nodejs.org/en/download) version 22.12 or later.
+3. Open Terminal on macOS or PowerShell on Windows. Type `cd` followed by a space, drag the extracted folder containing `package.json` into the window and press Enter.
+4. Install the tutor dependencies with this command.
 
 ```sh
 npm ci --omit=dev --ignore-scripts
+```
+
+#### 2. Start the tutor each time you study
+
+From that same project folder, run
+
+```sh
 npm run tutor
 ```
 
-Open the private one-time link printed in the terminal. Keep this terminal open. On subsequent runs only the second command is needed. Stop the server with Ctrl+C. The server listens on 127.0.0.1 only. Never share the launch link. The local server and standalone file have separate browser storage.
+Open the **private one-time link** printed in the terminal. Keep the terminal open while studying. Press Ctrl+C there to stop the server. It runs only on your computer at `127.0.0.1`. Keep the link private.
 
-Flux has no API key field, separate usage meter, paid fallback or automatic model retry. **Before connecting, disable extra spending with your provider.** Flux cannot inspect that setting. If you cannot confirm that only included usage will be used, stay with the offline guide or the on-device model.
+Use the course tab opened by that link for direct replies. The standalone HTML file and the local server save progress and notes separately.
 
-- **ChatGPT** — Use [Settings → Usage](https://chatgpt.com/settings/usage) to disable credit spending by apps. An app limit below 100% also blocks credit use, as explained in [OpenAI’s plan usage guide](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites). In Flux choose ChatGPT, continue in the sign-in tab, authorize the eligible personal plan and return to select a model. To disconnect, reopen the ChatGPT option and sign out.
-- **Claude Code** — Install the current native [Claude Code CLI](https://code.claude.com/docs/en/setup), sign in using `claude auth login` with a personal subscription and turn off [extra usage](https://claude.ai/settings/usage). Flux checks for a personal first-party plan and runs text-only with tools disabled. [Anthropic describes how subscription usage works here](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Flux does not accept Console keys.
-- **Gemini account** — Use the manual exchange above. The [Antigravity SDK](https://antigravity.google/docs/sdk/authentication/) uses different authentication and billing options. Flux does not connect a Google Cloud billing account.
+#### 3. Check spending settings and connect
+
+Flux requires no API key or separate subscription. Connected questions count toward your provider’s usage limits. **Disable extra spending before sending a question.** Flux cannot check that setting and has no paid fallback. If you are unsure, use the offline guide or Gemini Nano.
+
+In the new course tab, click **Ask tutor → Course guide** and choose a provider.
+
+**ChatGPT**
+
+1. Turn off credit spending by apps in [ChatGPT Settings → Usage](https://chatgpt.com/settings/usage). An app limit below 100% also blocks credit use, as explained in [OpenAI’s plan usage guide](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites).
+2. Choose **ChatGPT → Continue with ChatGPT**. Sign in and authorize use of your eligible personal plan.
+3. Return to Flux, select a model, confirm your spending settings and click **Use ChatGPT**. To disconnect, reopen the ChatGPT option and sign out.
+
+**Claude Code**
+
+1. Install [Claude Code](https://code.claude.com/docs/en/setup) and run `claude auth login` in a separate terminal to sign in with your personal subscription.
+2. Turn off [extra usage in Claude settings](https://claude.ai/settings/usage). [Anthropic’s guide](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan) explains how subscription limits apply.
+3. Choose **Claude Code → Check local sign-in**. Confirm your spending settings and click **Use Claude Code**. Flux runs Claude in text-only mode with tools disabled.
+
+**Gemini** works without the server. Choose **Use another chat → Gemini → Prepare questions here** to copy the lesson context into your Gemini account and paste the answer back. Choose **Gemini Nano** for an on-device model where available.
 
 ### Context and privacy
 
