@@ -88,6 +88,10 @@ h1{font-size:clamp(34px,3.12vw,46px);font-weight:700;line-height:1.15;letter-spa
 @keyframes move{to{stroke-dashoffset:var(--cycle)}}
 .pin{position:absolute;font-size:13px;padding:7px 12px;color:#35435a;background:#fffffffa;border:1px solid #dce2e9;box-shadow:0 2px 4px #233f610d;border-radius:8px;font-weight:570;white-space:nowrap;transform:translate(-99%,-50%)}
 .pin1,.pin2{transform:translateY(-50%)}
+.rig .pin{flex-direction:column;gap:2px;padding-block:5px}
+.pin small{color:var(--blue);font-size:12px;font-weight:610}
+.rig .pin2{flex-direction:row;gap:7px}
+@container(max-width:660px){.pin small{font-size:10px}.rig .pin1{left:85%!important;top:-6%!important}.rig .pin2{left:60%!important}}
 .blade-hit{position:absolute;left:33%;top:66%;width:33%;height:29%;border-radius:30px}
 .popover{position:absolute;width:265px;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:13px;padding:19px;box-shadow:0 6px 38px #19305c35;z-index:3;line-height:1.5}
 .popover .iconbtn{float:right;margin:-8px -8px 0 0}

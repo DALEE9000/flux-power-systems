@@ -22,12 +22,12 @@ lesson('The simplest circuit','Explore how a battery, a switch, and a light bulb
  'What makes the bulb light up?',
  'Close the switch and the battery sets up an electric field along the conducting path. Mobile charges already in the wire begin to drift. The filament resists that motion, heats up, and glows.|This is direct current (DC), flowing in one direction. The battery supplies energy. The wire provides a path. The switch breaks or restores that path. Open it and the current stops everywhere after a short transient, even though the battery still has voltage.',
  tex`I_\mathrm{closed}=\frac{V}{R}\qquad I_\mathrm{open}=0`,
- 'Assume a steady state. Charge cannot keep piling up anywhere, so the same current I passes every point in this one loop.|Each coulomb gains V joules in the source. In a resistive bulb it gives up IR joules. Balance those contributions to get V − IR = 0. An open gap instead supports the source voltage while carrying zero current.',
+ 'Assume a steady state. Charge cannot keep piling up anywhere, so the same current I passes every point in this one loop.|Each coulomb gains V joules in the source. In a resistive bulb it gives up IR joules. Balance those contributions to get V − IR = 0. With the switch open, the battery still maintains V. The bulb drop IR is then zero, so the voltage across the open contacts also equals V.',
  'A flashlight switch can sit on either side of the lamp. At 3 V and 6 Ω the closed loop carries 0.5 A. Moving the switch to the return wire changes nothing.',
  'The pack is an adjustable ideal source. The bulb has fixed resistance, although hot tungsten is more resistive. Dots show conventional current, opposite electron drift in metal. Brightness and speed are illustrative.',
- 'Open the switch while the battery voltage is positive. Watch the current and the bulb.',
- 'With the switch open, where does the battery voltage appear?|Across the switch gap|Across the bulb|It vanishes everywhere',
- 'Zero current means zero drop across the resistor. The two sides of the gap are therefore at the two battery potentials.')
+ 'Open the switch while the battery voltage is positive. Compare the battery, bulb and switch readings.',
+ 'With a 3 V battery and an open switch, what do two ideal meters across the battery and gap read?|Battery 3 V, gap 3 V|Battery 0 V, gap 3 V|Battery 3 V, gap 0 V',
+ 'Both meters compare the same two potentials. With zero current, the filament drops zero volts. One gap contact is at 3 V and the other at 0 V. These readings describe the same difference and do not add to 6 V.')
 lesson('Charge and current','Count what crosses one cut in the wire, then change how long you count.',
  'What does an ammeter count?',
  'Picture an imaginary plane slicing a wire. Count the net positive charge crossing it each second. That rate is current. One ampere means one coulomb per second.|The metal is already full of mobile electrons. Their small average drift can carry a large current because there are so many of them. Electrical disturbances travel much faster than the drift.',

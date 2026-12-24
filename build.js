@@ -12,7 +12,7 @@ const css=read('node_modules/katex/dist/katex.min.css').replace(/,url\([^)]*\.wo
 put('vendor/katex.min.css',css)
 for (const f of fs.readdirSync("node_modules/katex/dist/fonts")) if(f.endsWith("woff2")) cp("katex/dist/fonts/"+f,"fonts/"+f)
 const icons = {}
-for (const id of `menu list-collapse x search bookmark book-open chevron-down chevron-right chevron-left arrow-right arrow-left clock clock-3 box circuit-board rotate-ccw maximize minimize zap activity lightbulb sigma circle-check-big notebook-pen check check-check circle-help arrow-up-right library files panel-left mouse-pointer-2 graduation-cap cable battery plus minus flask-conical external-link target scroll-text pencil ruler square-check circle-dot dot timer bolt award party-popper info pause play chart-spline network sliders-horizontal scan-line brain-circuit wind`.split(" ")) {
+for (const id of `menu list-collapse x search bookmark book-open chevron-down chevron-right chevron-left arrow-right arrow-left clock clock-3 box circuit-board rotate-ccw maximize minimize zap activity lightbulb sigma circle-check-big notebook-pen check check-check circle-help arrow-up-right library files panel-left mouse-pointer-2 graduation-cap cable battery plus minus flask-conical external-link target scroll-text pencil ruler square-check circle-dot dot timer bolt award party-popper info pause play chart-spline network sliders-horizontal scan-line brain-circuit wind arrow-left-right messages-square send-horizontal settings-2 trash-2 copy sparkles paperclip chevrons-up-down`.split(" ")) {
  const path='node_modules/lucide-static/icons/'+id+'.svg'
  if(fs.existsSync(path)) icons[id]=read(path).split(/<svg[^>]+>/)[1].split("</svg>")[0].trim()
  else console.log('Unavailable icon:',id)

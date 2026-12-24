@@ -9,6 +9,7 @@ const circle=(x,y,r,fill='#265ee8',stroke='none',w=2)=>`<circle cx="${x}" cy="${
 const flow=(d,i,w)=>!i?'':line(d,'#fff9c9',w,`class="flow" stroke-dasharray="1 ${w*9}" style="animation-duration:${max(.35,min(4,.61/sqrt(abs(i))))}s;--cycle:-${1+w*9}px"`)
 const hot=(id,x,y,label)=>`<button class="pin pin${id}" data-action="inspect" data-id="${id}" style="left:${x}%;top:${y}%">${label}</button>`
 function hardware([s,v,r,i]){
+ const volts=n=>`<small>${fmt(n,1)} V</small>`
  const glow=min(1.25,Math.pow(v*i/2,.52))
  const gap=`
  <defs>
@@ -27,16 +28,18 @@ function hardware([s,v,r,i]){
  ${showFlow?flow(wires,i,11):''}
  ${[['M-16 232H83L195 311',195,311],['M1930 221H1840L1692 178',1692,178],['M1328 846H1202L1050 749',1050,749]].map(([d,x,y])=>line(d,'#697890',2.6)+circle(x,y,11,'#3367ed','white',4)).join('')}`,'rigsvg')}
  <button class="blade-hit" data-action="switch" aria-label="${s?'Open':'Close'} the physical switch"></button>
- ${hot(0,-1,28,'Battery')}${hot(1,101,26.7,'Light bulb')}${hot(2,69.7,102.4,'Switch')}</div>`
+ ${hot(0,-1,28,'Battery'+volts(v))}${hot(1,101,26.7,'Light bulb'+volts(v*s))}${hot(2,69.7,102.4,'Switch'+volts(v*(1-s)))}</div>`
 }
 function schematic([s,v,r,i]){
  const d='M142 112V45H588V94 M588 166V230H420 M310 230H142V149'
- return svg(730,280,line(d)+line('M99 112H185 M119 149H165','#152642',5)+txt(83,112,'+')+txt(101,157,'−')+
+ const hi=v?'#be451d':'#265ee8',lo='#265ee8'
+ return svg(730,280,line('M142 112V45H588V94',hi,4)+line('M588 166V230H420',s?lo:hi,4)+line('M310 230H142V149',lo,4)+line('M99 112H185 M119 149H165','#152642',5)+txt(83,112,'+')+txt(101,157,'−')+
  circle(588,130,36,i?'#ffe9a0':'white','#344666',3)+line('M563 105l50 50M563 155l50 -50')+
- line(`M310 230L420 ${s?230:184}`,'#275ad7',5)+circle(310,230,6)+circle(420,230,6)+
- txt(215,138,`${v} V`)+txt(653,138,`${r} Ω`)+txt(365,262,s?'Closed':'Open')+
- txt(365,100,`${fmt(i)} A`,'#235bdb',23,650)+txt(365,138,`Gap voltage  ${s?0:v} V`)+
- (showFlow?flow(d,i,5):'')+line('M329 45h72l-10 -7m10 7-10 7','#265ee8',3),'schematic')
+ line(`M310 230L420 ${s?230:184}`,'#275ad7',5)+circle(310,230,6)+circle(420,230,6,s?lo:hi)+
+ txt(140,24,'Battery')+txt(220,138,`${fmt(v,1)} V`,hi,21)+txt(588,24,`Bulb · ${r} Ω`)+txt(509,138,`${fmt(s*v,1)} V`,hi,21)+txt(365,265,s?'Closed':'Open')+txt(250,214,'0 V',lo)+txt(481,214,`${fmt(s?0:v,1)} V`,s?lo:hi)+
+ txt(365,100,`${fmt(i)} A`,'#235bdb',23,650)+txt(365,148,`Switch  ${fmt(s?0:v,1)} V`)+
+ circle(588,86,5,hi)+circle(588,174,5,s?lo:hi)+txt(648,92,`+${fmt(v,1)} V`,hi,18)+txt(648,180,`${!s&&v?'+':''}${fmt(s?0:v,1)} V`,s?lo:hi,18)+
+ (showFlow?flow(d,i,5):'')+(showFlow&&i?line('M329 45h72l-10 -7m10 7-10 7',hi,3):''),'schematic')
 }
 function chart({xmin,xmax,xaxis,yaxis,traces,at}){
  const n=360,xs=Array.from({length:n+1},(_,k)=>xmin+(xmax-xmin)*k/n)

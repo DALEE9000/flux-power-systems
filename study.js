@@ -6,7 +6,7 @@ function orderedChoices(lesson,id){
  return order.slice(pivot).concat(order.slice(0,pivot)).map(j=>({text:lesson.options[j],j}))
 }
 const coaching=[
- 'Use V = IR on the bulb when current is zero. The remaining voltage must appear somewhere.',
+ 'Trace each contact to a battery terminal. Does either path have a voltage drop at zero current?',
  'Imagine different currents at the two ends of a short wire. What would accumulate there?',
  'Write the difference of the terminal potentials before and after the shift.',
  'Consider the area of a circle and how it depends on diameter.',
@@ -79,19 +79,4 @@ function seminar(j){
 }
 function groupGuide(){
  popup('Study together',`<p>Take turns predicting the result, operating the lab and questioning the assumptions. Compare the result with your prediction before opening the worked answer.</p>${groupWork.map((g,j)=>`<details class="details"><summary>${pad(j+1)} · ${chapters[j]}</summary>${seminar(j)}</details>`).join('')}`)
-}
-function notation(){
- const terms=[
- ['DC and AC','Direct current flows one way. Alternating current reverses periodically. Most steady AC readings here are root mean square (RMS) values.'],
- ['q, I, V','Charge in coulombs (C), current in amperes (A = C/s), potential difference in volts (V = J/C). Lowercase i and v often denote instantaneous values.'],
- ['P and W','Power in watts (W = J/s), energy in joules or watt-hours. One Wh is 3,600 J. An italic W in an equation can also denote work.'],
- ['R, C, L','Resistance in ohms (Ω = V/A), capacitance in farads (F = C/V), inductance in henries (H = V·s/A).'],
- ['B, Φ, N','Magnetic field in teslas, flux in webers (Wb = V·s), number of winding turns.'],
- ['f, ω, φ','Frequency in cycles per second (Hz), angular frequency in radians per second (ω = 2πf), relative phase angle.'],
- ['Z, j, *','Impedance Z = R + jX, where X is reactance and j² = −1. Underlining denotes a complex phasor. A superscript star means complex conjugation.'],
- ['P, Q, S','Real power in W, reactive power in var, complex power S = P + jQ in VA. The magnitude of S is apparent power.'],
- ['pu, LL, ph','Per unit means divided by a chosen base. LL means line-to-line and ph means per phase. A bus is a group of terminals represented by one voltage.'],
- ['Prefixes','µ is 10⁻⁶, m is 10⁻³, k is 10³, M is 10⁶, and p in a unit such as pF is 10⁻¹².']
- ]
- return `<details class="details"><summary>Units and notation</summary><dl>${terms.map(([t,s])=>`<dt>${t}</dt><dd>${s}</dd>`).join('')}</dl></details>`
 }

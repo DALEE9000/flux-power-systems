@@ -8,6 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232459ec' d='M15 1H30L18 13H28L4 32L13 18H2Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/katex.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="tutor.css">
 </head>
 <body>
 <header id="top">
@@ -19,6 +21,7 @@
  <button class="headerbtn" data-action="grid" title="Grid explorer" aria-label="Grid explorer"><i data-icon="network"></i><span>Grid explorer</span></button>
  <button class="headerbtn" data-action="saved" title="Bookmarks" aria-label="Bookmarks"><i data-icon="bookmark"></i><span>Bookmarks</span></button>
  <button class="headerbtn" data-action="library" title="Resources" aria-label="Resources"><i data-icon="book-open"></i><span>Resources</span></button>
+ <button id="tutor-launch" aria-label="Ask tutor" title="Ask tutor" aria-controls="tutor" aria-expanded="false"></button>
 </header>
 <div id="scrim" data-action="menu"></div>
 <aside>
@@ -27,6 +30,7 @@
  <nav id="outline" aria-label="Course outline"></nav>
 </aside>
 <main id="main"></main>
+<section id="tutor" aria-label="Course tutor" hidden></section>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div id="toast" role="status"></div>
 <noscript>Enable JavaScript to run the experiments.</noscript>
@@ -40,6 +44,10 @@
 <script src="explorer.js"></script>
 <script src="motion.js"></script>
 <script src="study.js"></script>
+<script src="depth.js"></script>
+<script src="meter.js"></script>
 <script src="app.js"></script>
+<script src="coach.js"></script>
+<script src="tutor.js"></script>
 </body>
 </html>
